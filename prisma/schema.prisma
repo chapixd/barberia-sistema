@@ -1,0 +1,25 @@
+// 1. Configuración del motor y la base de datos
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 2. Definición de las tablas (Modelos)
+
+model Servicio {
+  id          Int      @id @default(autoincrement())
+  nombre      String   @unique
+  precioBase  Float
+  registros   RegistroVenta[]
+}
+
+model RegistroVenta {
+  id            Int      @id @default(autoincrement())
+  servicio      Servicio @relation(fields: [servicioId], references: [id])
+  servicioId    Int
+  montoCobrado  Float    
+  fecha         DateTime @default(now()) 
+}
